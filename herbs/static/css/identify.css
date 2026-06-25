@@ -1,0 +1,645 @@
+/* identify.css - 本草识图页面样式 (淡绿色清新版，卡片固定大小) */
+
+/* ===== 全局重置与字体 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Serif SC', '华文楷体', 'KaiTi', '宋体', serif;
+    background: #e2f0da; /* 淡绿色背景 */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* 草药叶片装饰背景 */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.06"><path fill="%233b6e3b" d="M22,48 Q30,30 48,22 Q60,20 68,28 Q72,36 70,48 Q66,62 52,70 Q38,72 28,64 Q20,56 22,48 Z"/><path fill="%233b6e3b" d="M78,72 Q84,60 82,48 Q80,36 72,28 Q62,22 48,26 Q38,32 36,46 Q34,60 44,70 Q56,78 70,76 Q78,72 78,72 Z"/></svg>');
+    background-repeat: repeat;
+    background-size: 160px 160px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ===== 主容器 ===== */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1300px;
+    background: rgba(255, 253, 245, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 50px;
+    box-shadow: 0 30px 50px rgba(70, 100, 50, 0.3), 0 10px 20px rgba(0, 30, 0, 0.1);
+    padding: 20px 40px;
+    border: 2px solid #b8cfaa;
+}
+
+/* ===== 头部 ===== */
+.header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 2.8rem;
+    color: #1f4f1f;
+    text-shadow: 2px 2px 0 #e0eac0, 4px 4px 0 rgba(120, 150, 80, 0.2);
+    font-family: 'Ma Shan Zheng', '华文楷体', cursive;
+    letter-spacing: 4px;
+    margin-bottom: 1px;
+    position: relative;
+    display: inline-block;
+}
+
+.header h1::before,
+.header h1::after {
+    content: "🌿";
+    font-size: 2.2rem;
+    opacity: 0.5;
+    position: absolute;
+    top: 5px;
+}
+
+.header h1::before {
+    left: -40px;
+    transform: rotate(-15deg);
+}
+
+.header h1::after {
+    right: -40px;
+    transform: rotate(15deg);
+}
+
+.header p {
+    font-size: 1.2rem;
+    color: #4b6e4b;
+    letter-spacing: 2px;
+    border-bottom: 2px dashed #b1c8a1;
+    padding-bottom: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== 模式选择器 ===== */
+.mode-selector {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 2px;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    background: #f9fae8;
+    border: 2px solid #a5bf97;
+    border-radius: 60px;
+    padding: 10px 30px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #2b4f2b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 10px rgba(80, 110, 60, 0.1);
+    transition: all 0.3s ease;
+}
+
+.mode-btn i {
+    font-size: 1.4rem;
+    color: #3e7a3e;
+}
+
+.mode-btn:hover {
+    background: #eef2da;
+    border-color: #6d9a6d;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 18px rgba(60, 100, 40, 0.2);
+}
+
+.mode-btn.active {
+    background: #4e7f4e;
+    border-color: #2c5a2c;
+    color: white;
+    box-shadow: 0 8px 15px #3b623b;
+}
+
+.mode-btn.active i {
+    color: white;
+}
+
+/* ===== 主内容区域 ===== */
+.main-content {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+/* ----- 左侧媒体区域（固定大小）----- */
+.media-area {
+    flex: none;                 /* 取消弹性伸缩 */
+    width: 600px;               /* 固定宽度 */
+    height: 430px;              /* 固定高度 */
+    background: rgba(230, 242, 215, 0.5);
+    border-radius: 40px;
+    padding: 30px;
+    border: 2px solid #bdd2ad;
+    box-shadow: inset 0 0 20px #ceddc2, 0 15px 25px rgba(0,0,0,0.05);
+    position: relative;
+    display: flex;
+    flex-direction: column;     /* 内部内容垂直排列 */
+    overflow: hidden;           /* 防止内容溢出 */
+}
+
+.media-area .mode-content {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* 改为顶部对齐 */
+    text-align: center;
+    flex: 1;                    /* 占满剩余高度 */
+    overflow-y: auto;           /* 内容过多时出现滚动条 */
+    padding-right: 5px;         /* 为滚动条留出空间 */
+}
+
+.media-area .mode-content.active {
+    display: flex;
+}
+
+.upload-icon {
+    font-size: 4.5rem;
+    color: #4b784b;
+    margin-bottom: 15px;
+    opacity: 0.7;
+    flex-shrink: 0;             /* 防止压缩 */
+}
+
+.upload-text {
+    font-size: 1.2rem;
+    color: #2a552a;
+    margin-bottom: 25px;
+    background: rgba(255, 255, 240, 0.6);
+    padding: 8px 25px;
+    border-radius: 40px;
+    border: 1px solid #aac79c;
+    flex-shrink: 0;
+}
+
+/* 按钮样式 */
+.btn {
+    background: #5d8c5d;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #3c603c, 0 5px 15px rgba(50, 80, 30, 0.3);
+    transition: 0.1s ease;
+    border: 2px solid #c6e2b5;
+    font-family: 'Ma Shan Zheng', sans-serif;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+.btn i {
+    font-size: 1.2rem;
+}
+
+.btn:active {
+    transform: translateY(6px);
+    box-shadow: 0 2px 0 #3c603c, 0 5px 12px rgba(30, 60, 10, 0.2);
+}
+
+.btn-outline {
+    background: transparent;
+    color: #2d602d;
+    box-shadow: 0 4px 0 #7a9f7a;
+    border: 2px solid #7ea87e;
+}
+
+.btn-outline:hover {
+    background: rgba(130, 170, 120, 0.1);
+}
+
+/* 图片/视频模式按钮组 */
+.image-mode-buttons,
+.video-mode-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* 摄像头容器 */
+.camera-container {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 20px;
+    display: none;
+    flex-shrink: 0;
+}
+
+.camera-container video {
+    width: 100%;
+    height: auto;
+    max-height: 280px;          /* 限制最大高度 */
+    border-radius: 30px;
+    border: 4px solid #8eae7a;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    background: #ddd;
+    object-fit: contain;        /* 保持完整显示 */
+}
+
+.camera-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+/* 预览容器（图片/视频） */
+.preview-container {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 5px;
+    display: none;
+    flex-shrink: 0;
+}
+
+.preview-container img,
+.preview-container video {
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+    border-radius: 30px;
+    border: 4px solid #8eae7a;
+    box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+    background: #ddd;
+    object-fit: contain;
+}
+
+/* 加载指示器 */
+.loading {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(210, 230, 200, 0.9);
+    border-radius: 40px;
+    z-index: 10;
+    backdrop-filter: blur(3px);
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #e6f0da;
+    border-top: 6px solid #2d712d;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading p {
+    font-size: 1.2rem;
+    color: #1d481d;
+    font-weight: 500;
+    background: rgba(255,255,240,0.7);
+    padding: 10px 25px;
+    border-radius: 50px;
+}
+
+/* 隐藏的文件输入 */
+.file-input {
+    display: none;
+}
+
+/* ----- 右侧结果区域（固定大小）----- */
+.result-area {
+    flex: none;
+    width: 550px;
+    height: 400px;              /* 与左侧等高 */
+    min-width: auto;
+}
+
+.result-card {
+    background: #fafff2;
+    border-radius: 40px;
+    padding: 30px 20px;
+    border: 3px solid #b1cfa1;
+    box-shadow: 10px 10px 0 #a3bf93, 0 15px 25px rgba(40, 70, 20, 0.2);
+    height: 100%;               /* 撑满父容器 */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;           /* 防止内容溢出 */
+}
+
+.result-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex: 1;
+    overflow-y: auto;
+    color: #7f9f7f;
+}
+
+.result-placeholder i {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    opacity: 0.4;
+    flex-shrink: 0;
+}
+
+.result-placeholder h3 {
+    font-size: 1.8rem;
+    color: #3f6e3f;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+
+.result-placeholder p {
+    font-size: 1.1rem;
+    color: #5b805b;
+    flex-shrink: 0;
+}
+
+/* 识别后的结果内容（由JS动态填充） */
+.result-content {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 2px dashed #a0c090;
+    padding-bottom: 15px;
+    flex-shrink: 0;             /* 防止压缩 */
+}
+
+.result-header img {
+    width: 30px;
+    height: 30px;
+    border-radius: 35px;
+    object-fit: cover;
+    border: 3px solid #7ba07b;
+    flex-shrink: 0;
+}
+
+.result-header .herb-name {
+    font-size: 2.2rem;
+    color: #1f4f1f;
+    font-weight: bold;
+    word-break: break-word;    /* 长名称换行 */
+}
+
+.result-detail {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #2f4f2f;
+    background: #e9f3df;
+    padding: 20px;
+    border-radius: 30px;
+    border: 1px solid #b8d2a8;
+    overflow-y: auto;           /* 文字过多可滚动 */
+    max-height: 200px;          /* 限制高度 */
+    flex-shrink: 0;
+}
+
+.confidence-bar {
+    height: 20px;
+    background: #dbe8d0;
+    border-radius: 30px;
+    overflow: hidden;
+    margin: 10px 0;
+    flex-shrink: 0;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #7fb07f, #2e7d32);
+    width: 0%;
+}
+
+/* ===== 底部栏 ===== */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2px;
+    border-top: 2px solid #c2d9b5;
+    color: #3b623b;
+    font-size: 1rem;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer i {
+    margin-right: 5px;
+    color: #568f56;
+}
+
+.history-link {
+    color: #256825;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* 返回首页栏 */
+.back-bar {
+    margin-top: 0px;
+    text-align: center;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #316631;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 10px 25px;
+    background: rgba(200, 220, 180, 0.5);
+    border-radius: 60px;
+    border: 2px solid #8fb28b;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #c4ddbc;
+    transform: translateX(-5px);
+    border-color: #58805c;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 1100px) {
+    .media-area {
+        width: 500px;
+    }
+    .result-area {
+        width: 300px;
+    }
+}
+
+@media (max-width: 900px) {
+    .container {
+        padding: 25px;
+    }
+    .header h1 {
+        font-size: 2.2rem;
+    }
+    .header h1::before,
+    .header h1::after {
+        display: none;
+    }
+    .main-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    .media-area,
+    .result-area {
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+        min-height: 500px;
+    }
+}
+
+@media (max-width: 500px) {
+    .mode-selector {
+        gap: 8px;
+    }
+    .mode-btn {
+        padding: 8px 16px;
+        font-size: 1rem;
+    }
+    .image-mode-buttons,
+    .camera-controls {
+        flex-direction: column;
+    }
+    .btn {
+        width: 50%;
+        justify-content: center;
+    }
+}
+/* 识别结果卡片 - 紧凑样式 */
+.herb-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #f9fff5;
+    border-radius: 16px;
+    border: 2px solid #b1cfa1;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0,30,0,0.1);
+}
+
+.herb-card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 18px;
+    object-fit: cover;
+    border: 2px solid #7ba07b;
+}
+
+.herb-card .herb-info h3 {
+    font-size: 1.1rem;
+    margin: 0 0 4px 0;
+    color: #1f4f1f;
+    line-height: 1.2;
+}
+
+.herb-card .realtime-status {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    color: #4b7a4b;
+    margin-bottom: 4px;
+}
+
+.herb-card .status-indicator {
+    width: 6px;
+    height: 6px;
+    background: #4caf50;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+.herb-card .confidence {
+    font-size: 0.8rem;
+    color: #2a5a2a;
+    font-weight: 500;
+}
+
+/* 脉冲动画（保持原有或新加） */
+@keyframes pulse {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* 详细内容区域样式（可选，让详情更紧凑） */
+.herb-details {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #2f4f2f;
+    background: #e9f3df;
+    padding: 12px 15px;
+    border-radius: 20px;
+    border: 1px solid #b8d2a8;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.detail-item {
+    margin-bottom: 8px;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #1e4a1e;
+    display: inline-block;
+    min-width: 60px;
+}

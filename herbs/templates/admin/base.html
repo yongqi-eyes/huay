@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}管理员面板 - 中医草药系统{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_table.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-seedling"></i> 本草管理系统</h2>
+                <p>管理员面板</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('admin.index') }}" class="nav-item {% if request.endpoint == 'admin.index' %}active{% endif %}">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>控制面板</span>
+                </a>
+                <a href="{{ url_for('admin.users') }}" class="nav-item {% if request.endpoint == 'admin.users' %}active{% endif %}">
+                    <i class="fas fa-users"></i>
+                    <span>用户管理</span>
+                </a>
+
+                <a href="{{ url_for('admin.herbs') }}" class="nav-item {% if request.endpoint == 'admin.herbs' %}active{% endif %}">
+                    <i class="fas fa-leaf"></i>
+                    <span>草药管理</span>
+                </a>
+
+                <a href="{{ url_for('admin.uploads') }}" class="nav-item {% if request.endpoint == 'admin.uploads' %}active{% endif %}">
+                    <i class="fas fa-images"></i>
+                    <span>上传审核</span>
+                    {% if pending_upload_count and pending_upload_count > 0 %}
+                    <span class="badge">{{ pending_upload_count }}</span>
+                    {% endif %}
+                </a>
+<!--                <div class="nav-divider"></div>-->
+<!--                <a href="{{ url_for('home') }}" class="nav-item">-->
+<!--                    <i class="fas fa-home"></i>-->
+<!--                    <span>返回首页</span>-->
+<!--                </a>-->
+                <a href="{{ url_for('logout') }}" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>退出登录</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部导航 -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1>{% block page_title %}管理员面板{% endblock %}</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-welcome">
+                        <i class="fas fa-user-shield"></i>
+                        <span>欢迎，{{ username }}</span>
+                        <span class="user-role">管理员</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 页面内容 -->
+            <div class="content-area">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

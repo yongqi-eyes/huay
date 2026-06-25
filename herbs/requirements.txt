@@ -1,0 +1,14 @@
+# Web框架
+flask==2.3.3
+werkzeug==2.3.7
+
+# AI/机器学习
+ultralytics==8.0.186
+torch>=1.7.0
+torchvision>=0.8.0
+opencv-python==4.8.1.78
+Pillow==10.0.1
+numpy==1.24.3
+
+# 工具库
+python-dotenv==1.0.0

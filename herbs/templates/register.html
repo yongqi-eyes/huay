@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>本草注册 · Herbal Register</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+<body>
+    <!-- 背景草药图 -->
+    <div class="herbal-bg"></div>
+    <!-- 粒子漂浮层 -->
+    <canvas id="particle"></canvas>
+
+    <!-- 注册印章 -->
+    <form class="login-seal" id="regForm" autocomplete="off" method="POST" action="{{ url_for('register') }}">
+        <h1 class="seal-title">本草注册</h1>
+
+        <div class="input-group">
+            <input type="text" class="input-line" name="username" id="username" placeholder=" " required>
+            <label class="input-label" for="username">用户名</label>
+            <span class="input-bar"></span>
+        </div>
+
+        <div class="input-group">
+            <input type="email" class="input-line" name="email" id="email" placeholder=" " required>
+            <label class="input-label" for="email">邮箱</label>
+            <span class="input-bar"></span>
+        </div>
+
+        <div class="input-group">
+            <input type="password" class="input-line" name="password" id="password" placeholder=" " required>
+            <label class="input-label" for="password">密码</label>
+            <span class="input-bar"></span>
+        </div>
+
+        <div class="input-group">
+            <input type="password" class="input-line" name="password2" id="password2" placeholder=" " required>
+            <label class="input-label" for="password2">确认密码</label>
+            <span class="input-bar"></span>
+        </div>
+
+        <div class="input-group select-group">
+            <select class="input-line role-select" name="role" required>
+                <option value="" disabled selected>请选择角色</option>
+                <option value="user">普通用户</option>
+                <option value="student">学生</option>
+                <option value="professional">专业人士</option>
+            </select>
+            <label class="select-label">用户角色</label>
+            <span class="input-bar"></span>
+        </div>
+
+        <!-- 显示后端错误信息 -->
+        {% if error %}
+        <div class="error-tip show" id="errorTip">{{ error }}</div>
+        {% else %}
+        <div class="error-tip" id="errorTip"></div>
+        {% endif %}
+
+        <button type="submit" class="btn-primary">注册</button>
+
+        <p class="to-login">
+            已有账号？<a href="{{ url_for('login') }}">立即登录</a>
+        </p>
+
+        <footer class="seal-footer">山高水长 · 本草常伴</footer>
+    </form>
+
+    <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+</body>
+</html>

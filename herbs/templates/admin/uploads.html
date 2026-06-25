@@ -1,0 +1,248 @@
+{% extends "admin/base.html" %}
+
+{% block title %}审核管理{% endblock %}
+{% block page_title %}用户审核管理{% endblock %}
+{% block styles %}
+  {{ super() }}
+
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_upload.css') }}">
+<div class="audit-wrap">
+  <!-- 工具栏 -->
+  <div class="tool-bar">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="搜索用户 / 备注 / 上传记录 ...">
+    </div>
+    <div class="filter-box">
+      <select id="filterStatus">
+        <option value="all">全部状态</option>
+        <option value="pending">待审核</option>
+        <option value="approved">已通过</option>
+        <option value="rejected">已拒绝</option>
+      </select>
+      <select id="filterType">
+        <option value="all">全部类型</option>
+        <option value="identify">识别记录</option>
+        <option value="upload">上传记录</option>
+      </select>
+      <input type="date" id="filterDate" placeholder="按日期筛选">
+    </div>
+  </div>
+
+  <!-- 统计卡片 -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" id="pendingCount">0</div>
+      <div class="stat-label">待审核</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="todayCount">0</div>
+      <div class="stat-label">今日新增</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="totalCount">0</div>
+      <div class="stat-label">总计</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="approvalRate">0%</div>
+      <div class="stat-label">通过率</div>
+    </div>
+  </div>
+
+  <!-- 审核项目表格 -->
+  <div class="table-card">
+    <table class="audit-table" id="auditTable">
+      <thead>
+        <tr>
+          <th><input type="checkbox" id="selectAll"></th>
+          <th>ID</th>
+          <th>提交用户</th>
+          <th>提交时间</th>
+          <th>备注</th>
+          <th>审核状态</th>
+          <th>上传类型</th>
+          <th>图片预览</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="auditTbody">
+        <!-- 数据将通过JavaScript动态加载 -->
+      </tbody>
+    </table>
+    <div class="table-footer">
+      <div class="batch-actions">
+        <button class="btn-batch" id="batchApprove" disabled>
+          <i class="fas fa-check-circle"></i> 批量通过
+        </button>
+        <button class="btn-batch btn-reject" id="batchReject" disabled>
+          <i class="fas fa-times-circle"></i> 批量拒绝
+        </button>
+        <button class="btn-batch btn-outline" id="batchDelete" disabled>
+          <i class="fas fa-trash"></i> 批量删除
+        </button>
+      </div>
+      <div class="pagination" id="pagination">
+        <!-- 分页将通过JavaScript动态生成 -->
+      </div>
+    </div>
+    <p id="emptyTip" class="empty-tip">暂无待审核内容</p>
+  </div>
+</div>
+
+<!-- 审核详情模态框 -->
+<div id="auditModal" class="audit-modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3 id="modalTitle">审核详情</h3>
+    
+    <div class="audit-detail">
+      <!-- 基本信息 -->
+      <div class="detail-section">
+        <h4>基本信息</h4>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">ID：</span>
+            <span id="detailId" class="detail-value">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">类型：</span>
+            <span id="detailType" class="detail-value">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">状态：</span>
+            <span id="detailStatus" class="detail-value">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">提交时间：</span>
+            <span id="detailTime" class="detail-value">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 用户信息 -->
+      <div class="detail-section">
+        <h4>用户信息</h4>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">用户名：</span>
+            <span id="detailUsername" class="detail-value">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">用户ID：</span>
+            <span id="detailUserId" class="detail-value">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">用户角色：</span>
+            <span id="detailUserRole" class="detail-value">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">注册时间：</span>
+            <span id="detailRegTime" class="detail-value">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 审核内容 -->
+      <div class="detail-section">
+        <h4 id="contentTitle">审核内容</h4>
+        <div id="contentArea">
+          <!-- 内容将根据类型动态加载 -->
+        </div>
+      </div>
+
+      <!-- 审核操作 -->
+      <div class="detail-section">
+        <h4>审核处理</h4>
+        <form id="auditForm" class="audit-form">
+          <input type="hidden" id="auditItemId" name="item_id">
+          
+          <div class="form-group">
+            <label for="auditStatus">审核结果</label>
+            <select id="auditStatus" name="status" required>
+              <option value="">请选择审核结果</option>
+              <option value="approved">通过审核</option>
+              <option value="rejected">拒绝审核</option>
+              <option value="need_modify">需要修改</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="auditReason">处理原因（必填）</label>
+            <textarea id="auditReason" name="reason" rows="3" placeholder="请填写审核通过或拒绝的原因..." required></textarea>
+          </div>
+
+          <div class="form-group" id="modifySuggestions" style="display: none;">
+            <label for="suggestions">修改建议</label>
+            <textarea id="suggestions" name="suggestions" rows="2" placeholder="如果选择'需要修改'，请填写具体修改建议..."></textarea>
+          </div>
+
+          <!-- 图片/视频预览区域 -->
+          <div class="form-group" id="mediaPreview" style="display: none;">
+            <label>内容预览</label>
+            <div class="preview-area" id="previewArea">
+              <!-- 预览内容将动态加载 -->
+            </div>
+          </div>
+
+          <!-- 训练集选项 -->
+          <div class="form-group" id="trainingOption" style="display: none;">
+            <label>
+              <input type="checkbox" id="addToTraining" name="add_to_training">
+              添加到训练数据集
+            </label>
+            <small class="form-text">勾选此项可将审核通过的图片加入模型训练集</small>
+          </div>
+
+          <div class="error-box" id="formError"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn-submit">
+              <i class="fas fa-check"></i> 提交审核
+            </button>
+            <button type="button" class="btn-cancel">取消</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 批量处理模态框 -->
+<div id="batchModal" class="batch-modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>批量处理</h3>
+    <div class="modal-body">
+      <p id="batchMessage">您选择了 <span id="selectedCount">0</span> 个项目进行批量处理</p>
+      <form id="batchForm">
+        <div class="form-group">
+          <label for="batchStatus">批量操作</label>
+          <select id="batchStatus" name="batch_status" required>
+            <option value="">请选择操作类型</option>
+            <option value="approved">批量通过</option>
+            <option value="rejected">批量拒绝</option>
+            <option value="deleted">批量删除</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="batchReason">处理原因</label>
+          <textarea id="batchReason" name="batch_reason" rows="2" placeholder="请填写批量处理的统一原因..." required></textarea>
+        </div>
+        <div class="error-box" id="batchError"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-check"></i> 确认执行
+          </button>
+          <button type="button" class="btn-cancel">取消</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin-uploads.js') }}"></script>
+{% endblock %}

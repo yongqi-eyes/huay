@@ -1,0 +1,330 @@
+/* upload_user.css - 中草药上传页面样式 (淡绿色清新版) */
+
+/* ===== 全局重置 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Serif SC', '华文楷体', 'KaiTi', '宋体', serif;
+    background: #e2f0da;  /* 淡绿色背景 */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* 草药叶片装饰（浅色半透明） */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.08"><path fill="%233b6e3b" d="M22,48 Q30,30 48,22 Q60,20 68,28 Q72,36 70,48 Q66,62 52,70 Q38,72 28,64 Q20,56 22,48 Z"/><path fill="%233b6e3b" d="M78,72 Q84,60 82,48 Q80,36 72,28 Q62,22 48,26 Q38,32 36,46 Q34,60 44,70 Q56,78 70,76 Q78,72 78,72 Z"/></svg>');
+    background-repeat: repeat;
+    background-size: 140px 140px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ===== 主容器 ===== */
+.herb-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1100px;
+    background: rgba(255, 253, 245, 0.85); /* 米白半透明 */
+    backdrop-filter: blur(8px);
+    border-radius: 50px;
+    box-shadow: 0 25px 40px rgba(90, 120, 70, 0.3), 0 10px 20px rgba(0, 30, 0, 0.1);
+    padding: 35px 40px 45px;
+    border: 2px solid #b1c8a1;  /* 浅绿色边框 */
+}
+
+/* ===== 标题 ===== */
+.herb-title {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 600;
+    color: #2c5e2c;
+    text-shadow: 2px 2px 0 #e0eac0, 4px 4px 0 rgba(140, 160, 120, 0.3);
+    margin-bottom: 20px;
+    letter-spacing: 6px;
+    font-family: 'Ma Shan Zheng', '华文楷体', cursive;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 0 40px;
+}
+
+.herb-title::before,
+.herb-title::after {
+    content: "🌱";
+    font-size: 2.5rem;
+    opacity: 0.6;
+    position: absolute;
+    top: 5px;
+    color: #4f7a4f;
+}
+
+.herb-title::before {
+    left: -20px;
+    transform: rotate(-15deg);
+}
+
+.herb-title::after {
+    right: -20px;
+    transform: rotate(15deg);
+}
+
+/* ===== 上传区域包装 ===== */
+.upload-wrapper {
+    display: flex;
+    gap: 25px;
+    margin: 30px 0 25px;
+    flex-wrap: wrap;
+}
+
+/* ----- 上传区域 ----- */
+.upload-area {
+    flex: 2;
+    min-width: 280px;
+    background: #f9fae8;
+    border: 4px dashed #8ba872;
+    border-radius: 60px;
+    padding: 45px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 5px 15px #cedfc1, 0 10px 15px rgba(70, 100, 50, 0.1);
+}
+
+.upload-area:hover {
+    background: #f0f3da;
+    border-color: #5f8b4b;
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px rgba(60, 90, 30, 0.2);
+}
+
+.upload-area p {
+    font-size: 1.9rem;
+    color: #2a562a;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-family: 'Ma Shan Zheng', cursive;
+}
+
+.upload-area .sub {
+    font-size: 1rem;
+    color: #607d4b;
+    background: rgba(170, 200, 140, 0.3);
+    display: inline-block;
+    padding: 6px 24px;
+    border-radius: 40px;
+    letter-spacing: 1px;
+    border: 1px solid #aac88a;
+}
+
+/* ----- 优化说明卡片 ----- */
+.optimize-note {
+    flex: 1;
+    min-width: 220px;
+    background: #dbeace;
+    border-radius: 40px 40px 40px 15px;
+    padding: 25px 20px;
+    border-left: 10px solid #4d784d;
+    box-shadow: 8px 8px 0 #3f623f, 0 15px 20px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+}
+
+.optimize-note:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 11px 11px 0 #3f623f, 0 20px 25px rgba(40, 70, 20, 0.1);
+}
+
+.optimize-note h3 {
+    color: #1e471e;
+    font-size: 1.9rem;
+    margin-bottom: 15px;
+    border-bottom: 3px solid #a6c3a0;
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.optimize-note h3::before {
+    content: "🌾";
+    font-size: 2rem;
+}
+
+.optimize-note p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #1f3f1f;
+    background: rgba(255, 253, 240, 0.8);
+    padding: 16px;
+    border-radius: 30px;
+    border: 1px solid #b6d2a8;
+    text-indent: 2em;
+    box-shadow: inset 0 0 12px #c7e0c0;
+}
+
+/* ===== 预览列表（动态生成） ===== */
+.preview-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 30px 0 25px;
+    padding: 20px 15px;
+    background: rgba(160, 190, 140, 0.2);
+    border-radius: 50px;
+    min-height: 150px;
+    border: 2px solid #b6cfa5;
+    box-shadow: inset 0 0 20px #c2dab6;
+}
+
+.preview-item {
+    width: 130px;
+    background: #fffef7;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 8px 15px rgba(70, 100, 30, 0.2);
+    border: 3px solid #aac291;
+    position: relative;
+    transition: 0.2s;
+}
+
+.preview-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 20px rgba(40, 80, 20, 0.3);
+    border-color: #7fa367;
+}
+
+.preview-item img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 2px solid #bdd6a8;
+}
+
+.preview-item .filename {
+    padding: 8px 5px;
+    font-size: 0.75rem;
+    text-align: center;
+    background: #e7f0da;
+    color: #2e542e;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-top: 1px solid #b1ca99;
+}
+
+.preview-item .remove-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: #c2554b;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 6px #432;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-item .remove-btn:hover {
+    background: #9f3e36;
+    transform: rotate(90deg);
+}
+
+/* ===== 上传按钮 ===== */
+.upload-btn {
+    display: block;
+    width: 260px;
+    margin: 0 auto 15px;
+    padding: 18px 0;
+    background: #5d8c5d;
+    border: none;
+    border-radius: 60px;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    font-family: 'Ma Shan Zheng', cursive;
+    letter-spacing: 6px;
+    cursor: pointer;
+    box-shadow: 0 12px 0 #3c603c, 0 5px 20px rgba(50, 80, 30, 0.4);
+    transition: 0.1s ease;
+    border: 2px solid #c6e2b5;
+}
+
+.upload-btn:active {
+    transform: translateY(8px);
+    box-shadow: 0 4px 0 #3c603c, 0 8px 15px rgba(30, 60, 10, 0.2);
+}
+
+.upload-btn:disabled {
+    background: #b3c9b3;
+    box-shadow: 0 8px 0 #7d9a7d;
+    border-color: #cedfce;
+    transform: translateY(4px);
+    cursor: not-allowed;
+    opacity: 0.7;
+    color: #eef5ee;
+}
+
+/* ===== 消息提示 ===== */
+.message {
+    text-align: center;
+    font-size: 1.2rem;
+    min-height: 3rem;
+    padding: 10px;
+    color: #1e4a1e;
+    font-weight: 500;
+    background: rgba(225, 240, 210, 0.9);
+    border-radius: 60px;
+    width: fit-content;
+    margin: 10px auto 0;
+    padding: 12px 35px;
+    border: 2px solid #b1cc9c;
+    box-shadow: inset 0 2px 5px #bdd6b0;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 700px) {
+    .herb-title {
+        font-size: 2.4rem;
+        white-space: normal;
+        padding: 0 10px;
+    }
+    .herb-title::before,
+    .herb-title::after {
+        display: none;
+    }
+    .upload-area p {
+        font-size: 1.5rem;
+    }
+    .optimize-note h3 {
+        font-size: 1.6rem;
+    }
+}

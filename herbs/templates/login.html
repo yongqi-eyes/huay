@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>本草登录 · Herbal Login</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+    <!-- 背景草药图 -->
+    <div class="herbal-bg"></div>
+
+    <!-- 粒子漂浮层 -->
+    <canvas id="particle"></canvas>
+
+    <!-- 登录印章 -->
+    <form action="{{ url_for('login') }}" method="post" class="login-seal" id="loginForm" autocomplete="off">
+        <h1 class="seal-title">本草登录</h1>
+
+        <!-- 显示后端错误信息 -->
+        {% if error %}
+        <div class="error-tip show" id="errorTip">{{ error }}</div>
+        {% else %}
+        <div class="error-tip" id="errorTip"></div>
+        {% endif %}
+
+        <div class="input-group">
+            <input type="text" class="input-line" name="username" id="username" placeholder=" " required>
+            <label class="input-label" for="username">用户名</label>
+            <span class="input-bar"></span>
+        </div>
+
+        <div class="input-group">
+            <input type="password" class="input-line" name="password" id="password" placeholder=" " required>
+            <label class="input-label" for="password">密码</label>
+            <span class="input-bar"></span>
+        </div>
+
+        <!-- 按钮组 -->
+        <div class="btn-row">
+            <button type="submit" class="btn-primary">登录</button>
+            <a href="{{ url_for('register') }}" class="btn-primary register-btn">注册</a>
+        </div>
+
+        <!-- 页脚信息 -->
+        <div class="seal-footer">
+            中医草药知识平台 · 传承千年智慧
+        </div>
+    </form>
+
+    <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+</body>
+</html>

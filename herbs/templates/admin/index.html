@@ -1,0 +1,150 @@
+{% extends "admin/base.html" %}
+
+{% block title %}控制面板 - 管理员{% endblock %}
+{% block page_title %}控制面板{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <!-- 统计卡片 -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon user-stat">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ user_count }}</h3>
+                <p>总用户数</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon herb-stat">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ herb_count }}</h3>
+                <p>草药数量</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon category-stat">
+                <i class="fas fa-tags"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ category_count }}</h3>
+                <p>分类数量</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon upload-stat">
+                <i class="fas fa-images"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ upload_count }}</h3>
+                <p>总上传数</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon pending-stat">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ pending_upload_count }}</h3>
+                <p>待审核</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <!-- 左侧：用户统计 -->
+        <div class="dashboard-left">
+            <div class="chart-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-pie"></i> 用户角色分布</h3>
+                </div>
+                <div class="card-body">
+                    <div class="role-stats">
+                        {% for stat in user_stats %}
+                        <div class="role-item">
+                            <div class="role-info">
+                                <span class="role-name">
+                                    {% if stat.role == 'user' %}普通用户
+                                    {% elif stat.role == 'student' %}学生
+                                    {% elif stat.role == 'professional' %}专业人士
+                                    {% elif stat.role == 'admin' %}管理员
+                                    {% else %}{{ stat.role }}{% endif %}
+                                </span>
+                                <span class="role-percentage">{{ (stat.count / user_count * 100) | round(1) }}%</span>
+                            </div>
+                            <div class="role-bar">
+                                <div class="role-progress" style="width: {{ (stat.count / user_count * 100) | round(1) }}%"></div>
+                            </div>
+                            <span class="role-count">{{ stat.count }} 人</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧：最近活动 -->
+        <div class="dashboard-right">
+            <!-- 最新用户 -->
+            <div class="recent-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-user-plus"></i> 最新用户</h3>
+                </div>
+                <div class="card-body">
+                    <div class="recent-list">
+                        {% for user in recent_users %}
+                        <div class="recent-item">
+                            <div class="item-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="item-info">
+                                <strong>{{ user.username }}</strong>
+                                <span>{{ user.email }}</span>
+                            </div>
+                            <div class="item-time">
+                                {{ user.creat_time.strftime('%m-%d %H:%M') }}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最新上传 -->
+            <div class="recent-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-upload"></i> 最新上传</h3>
+                    <a href="{{ url_for('admin.uploads') }}" class="view-all">查看全部</a>
+                </div>
+                <div class="card-body">
+                    <div class="upload-list">
+                        {% for upload in recent_uploads %}
+                        <div class="upload-item">
+                            <div class="upload-user">
+                                <i class="fas fa-user"></i>
+                                <span>{{ upload.username }}</span>
+                            </div>
+                            <div class="upload-time">
+                                {{ upload.upload_time.strftime('%m-%d %H:%M') }}
+                            </div>
+                            <div class="upload-status">
+                                <span class="status-badge status-{{ upload.status }}">
+                                    {{ upload.status }}
+                                </span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 · 本草识图</title>
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/personal_center.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- 返回首页 -->
+        <div class="back-bar">
+            <a href="{{ url_for('home') }}" class="back-btn">
+                <i class="fas fa-arrow-left"></i> 返回首页
+            </a>
+        </div>
+
+        <!-- 用户信息卡片 -->
+        <div class="user-card">
+            <div class="user-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="user-info">
+                <h2>{{ user.username }}</h2>
+                <p><i class="fas fa-envelope"></i> {{ user.email }}</p>
+                <p><i class="fas fa-calendar-alt"></i> 注册时间：{{ user.creat_time.strftime('%Y-%m-%d %H:%M') }}</p>
+                <p><i class="fas fa-tag"></i> 角色：{{ user.role or '普通用户' }}</p>
+            </div>
+        </div>
+
+        <!-- 上传记录区域 -->
+        <div class="uploads-section">
+            <div class="section-header">
+                <h3><i class="fas fa-images"></i> 我的上传记录</h3>
+                <div class="filter-tabs">
+                    <span class="filter-tab active" data-filter="all">全部</span>
+                    <span class="filter-tab" data-filter="pending">未审核</span>
+                    <span class="filter-tab" data-filter="approved">已通过</span>
+                    <span class="filter-tab" data-filter="rejected">已拒绝</span>
+                </div>
+            </div>
+
+            {% if uploads %}
+            <div class="uploads-grid" id="uploadsGrid">
+                {% for item in uploads %}
+                <div class="upload-card" data-status="{{ item.status }}">
+                    <div class="upload-image">
+                        <img src="{{ url_for('static', filename=item.image_url.replace('static/', '')) }}" alt="草药图片" onclick="showImageModal(this.src)">
+                        {% if item.detection_image %}
+                        <span class="detection-badge" onclick="showImageModal('{{ url_for('static', filename=item.detection_image.replace('static/', '')) }}')">
+                            <i class="fas fa-eye"></i> 检测图
+                        </span>
+                        {% endif %}
+                    </div>
+                    <div class="upload-info">
+                        <div class="upload-time">
+                            <i class="far fa-clock"></i> {{ item.upload_time }}
+                        </div>
+                        <div class="upload-status status-{{ item.status }}">
+                            {{ item.status }}
+                        </div>
+                        {% if item.remark %}
+                        <div class="upload-remark" title="{{ item.remark }}">
+                            <i class="fas fa-tag"></i> {{ item.remark[:20] }}{% if item.remark|length > 20 %}...{% endif %}
+                        </div>
+                        {% endif %}
+                        <div class="upload-mode">
+                            <i class="fas fa-{{ 'camera' if item.mode=='实时识别' else 'image' }}"></i> {{ item.mode }}
+                        </div>
+                        {% if item.auditor %}
+                        <div class="upload-audit">
+                            <i class="fas fa-user-check"></i> 审核人：{{ item.auditor }}<br>
+                            <small>{{ item.audit_time }}</small>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-placeholder">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h4>暂无上传记录</h4>
+                <p>去上传你的第一张中草药图片吧！</p>
+                <a href="{{ url_for('upload_user.index') }}" class="btn">立即上传</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- 图片预览模态框 -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script src="{{ url_for('static', filename='js/personal_center.js') }}"></script>
+</body>
+</html>

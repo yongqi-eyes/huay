@@ -1,0 +1,217 @@
+/* 1. 基础设定 */
+:root{
+    --paper:#f8f4e7;          /* 宣纸米白 */
+    --ink:#3a3a3a;            /* 墨灰 */
+    --green:#5d8c65;          /* 草本绿 */
+    --green-dark:#3e5e44;
+    --radius:6px;
+    --shadow:0 8px 20px rgba(0,0,0,.12);
+    --font:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+body,html{
+    height:100%;
+    font-family:var(--font);
+    background:var(--paper);
+    color:var(--ink);
+    overflow:hidden;
+}
+
+/* 2. 背景草药纹理 */
+.herbal-bg{
+    position:absolute;
+    inset:0;
+    background: url("../images/index.png") ;
+    opacity:.08;
+    z-index:1;
+}
+
+/* 3. 粒子画布 */
+#particle{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+}
+
+/* 4. 登录印章 */
+.login-seal{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:500px;
+    padding:50px 40px 40px;
+    background:var(--paper);
+    border:1.5px solid var(--green);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    z-index:3;
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+}
+.seal-title{
+    font-size:26px;
+    letter-spacing:6px;
+    text-align:center;
+    color:var(--green-dark);
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+/* 5. 输入组 */
+.input-group{
+    position:relative;
+
+}
+.input-label{
+    position:absolute;
+    top:50%;
+    left:0;
+    transform:translateY(-50%);
+    color:#5d8c65;
+    font-size:1rem;
+    transition:all 0.3s ease;
+    pointer-events:none;
+}
+.input-line{
+    width:100%;
+    border:none;
+    border-bottom:2px solid #5d8c65;
+    background:transparent;
+    padding:0.5rem 0;
+    font-size:1rem;
+    color:#2d5016;
+    outline:none;
+    transition:border-color 0.3s ease;
+}
+.input-line:focus{
+    border-bottom-color:#2d5016;
+}
+.input-group.focused .input-label,
+.input-line:focus + .input-label,
+.input-line:not(:placeholder-shown) + .input-label{
+    top:-10px;
+    font-size:0.8rem;
+    color:#2d5016;
+}
+.input-bar{
+    position:absolute;
+    bottom:0;
+    left:50%;
+    width:0;
+    height:2px;
+    background:#2d5016;
+    transition:all 0.3s ease;
+    transform:translateX(-50%);
+}
+.input-line:focus ~ .input-bar{
+    width:100%;
+}
+
+/* 6. 错误提示 */
+.error-tip{
+    color:#d32f2f;
+    font-size:0.9rem;
+    text-align:center;
+    margin:1rem 0;
+    min-height:1.2rem;
+    opacity:0;
+    transform:translateY(-10px);
+    transition:all 0.3s ease;
+    padding:8px 12px;
+    background:rgba(211,47,47,0.1);
+    border-radius:4px;
+    border-left:3px solid #d32f2f;
+}
+.error-tip.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* 7. 按钮组 */
+.btn-row{
+    display:flex;
+    gap:1rem;
+    justify-content:center;
+    margin-top:2rem;
+}
+.btn-primary{
+    background:#5d8c65;
+    color:white;
+    border:none;
+    padding:0.75rem 2rem;
+    border-radius:25px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    text-decoration:none;
+    text-align:center;
+    display:inline-block;
+    min-width:120px;
+}
+.btn-primary:hover{
+    background:#2d5016;
+    transform:translateY(-2px);
+    box-shadow:0 4px 12px rgba(45,80,22,0.3);
+}
+.register-btn{
+    background:transparent;
+    color:#5d8c65;
+    border:2px solid #5d8c65;
+}
+.register-btn:hover{
+    background:#5d8c65;
+    color:white;
+}
+
+/* 8. 页脚 */
+.seal-footer{
+    font-size:12px;
+    text-align:center;
+    color:#888;
+    margin-top:20px;
+    letter-spacing:2px;
+}
+
+/* 9. 加载状态 */
+.btn-loading{
+    position:relative;
+    color:transparent;
+}
+.btn-loading::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:20px;
+    height:20px;
+    border:2px solid transparent;
+    border-top:2px solid white;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+@keyframes spin{
+    0%{transform:translate(-50%,-50%) rotate(0deg);}
+    100%{transform:translate(-50%,-50%) rotate(360deg);}
+}
+
+/* 10. 响应式 */
+@media(max-width:480px){
+    .login-seal{
+        width:90%;
+        padding:40px 30px 30px;
+    }
+    .btn-row{
+        flex-direction:column;
+    }
+    .btn-primary{
+        width:100%;
+    }
+}

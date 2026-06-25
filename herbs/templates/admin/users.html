@@ -1,0 +1,87 @@
+{% extends "admin/base.html" %}
+
+{% block title %}中草药 - 用户管理{% endblock %}
+{% block page_title %}用户管理{% endblock %}
+
+{% block content %}
+<div class="herb-users-wrap">
+  <!-- 工具栏 -->
+  <div class="tool-bar">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="输入用户名 / 邮箱搜索 ...">
+    </div>
+    {% if session.username == 'admin' %}
+    <button class="btn-add" id="addAdminBtn">
+      <i class="fas fa-user-plus"></i> 添加管理员
+    </button>
+    {% endif %}
+  </div>
+
+  <!-- 统计卡片 -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" id="totalUsers">0</div>
+      <div class="stat-label">总用户数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="adminCount">0</div>
+      <div class="stat-label">管理员</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="normalCount">0</div>
+      <div class="stat-label">普通用户</div>
+    </div>
+  </div>
+
+  <!-- 用户表格 -->
+  <div class="table-card">
+    <table class="herb-table" id="userTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>用户名</th>
+          <th>邮箱</th>
+          <th>角色</th>
+          <th>注册时间</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody><!-- JS 填充 --></tbody>
+    </table>
+    <p id="emptyTip" class="empty-tip">暂无数据</p>
+  </div>
+</div>
+
+<!-- 添加管理员模态框 -->
+<div id="addModal" class="herb-modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>添加管理员</h3>
+    <form id="addForm" class="herb-form">
+      <input type="text" name="username" placeholder="用户名" required autocomplete="new-username">
+      <input type="email" name="email" placeholder="邮箱" required autocomplete="new-email">
+      <input type="password" name="password" placeholder="密码" required autocomplete="new-password">
+      <input type="password" name="confirm_password" placeholder="确认密码" required autocomplete="new-password">
+      <div class="error-box" id="formError"></div>
+      <div class="form-actions">
+        <button type="submit" class="btn-submit">创建</button>
+        <button type="button" class="btn-cancel">取消</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 用户详情模态框 -->
+<div id="detailModal" class="herb-modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>用户详情</h3>
+    <div id="detailBody" class="detail-body"><!-- JS 填充 --></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin_users.js') }}"></script>
+{% endblock %}

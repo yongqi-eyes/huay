@@ -1,0 +1,76 @@
+{% extends "admin/base.html" %}
+
+{% block title %}中草药管理{% endblock %}
+{% block page_title %}中草药管理{% endblock %}
+{% block styles %}
+  {{ super() }}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="herb-herbs-wrap">
+  <!-- 工具栏 -->
+  <div class="tool-bar">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="输入名称 / 功效 / 分类搜索 ...">
+    </div>
+    <button class="btn-add" id="addHerbBtn">
+      <i class="fas fa-plus-circle"></i> 添加草药
+    </button>
+  </div>
+
+  <!-- 统计卡片 -->
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="totalHerbs">0</div><div class="stat-label">总草药数</div></div>
+    <div class="stat-card"><div class="stat-num" id="cateCount">0</div><div class="stat-label">分类数</div></div>
+  </div>
+
+  <!-- 草药表格 -->
+  <div class="table-card">
+    <table class="herb-table" id="herbTable">
+      <thead><tr><th>ID</th><th>图片</th><th>名称</th><th>功效</th><th>分类</th><th>操作</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="emptyTip" class="empty-tip">暂无数据</p>
+  </div>
+</div>
+
+<!-- 添加/编辑 模态框 -->
+<div id="herbModal" class="herb-modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3 id="modalTitle">添加草药</h3>
+    <form id="herbForm" class="herb-form" enctype="multipart/form-data">
+      <input type="hidden" id="herbId" name="herb_id">
+      <input type="text" id="name" name="name" placeholder="草药名称" required>
+      <input type="text" id="efficacy" name="efficacy" placeholder="功效" required>
+      <select id="category" name="category" required>
+            <option value="">请选择分类</option>
+            <option value="1">补气药</option>
+            <option value="2">补血药</option>
+            <option value="3">补阳药</option>
+            <option value="4">补阴药</option>
+            <option value="5">清热药</option>
+            <option value="6">祛湿药</option>
+            <option value="7">活血药</option>
+            <option value="8">解表药</option>
+            <option value="9">温里药</option>
+      </select>
+      <textarea id="description" name="description" placeholder="详细描述" rows="4"></textarea>
+      <label for="image" style="margin-top:8px;display:block;font-size:14px;">草药图片</label>
+      <input type="file" id="image" name="image" accept="image/*">
+      <div class="error-box" id="formError"></div>
+      <div class="form-actions">
+        <button type="submit" class="btn-submit">保存</button>
+        <button type="button" class="btn-cancel">取消</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin-herbs.js') }}"></script>
+{% endblock %}

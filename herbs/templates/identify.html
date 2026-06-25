@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本草识图 · 实时 AI 识别</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/identify.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>本草识图 · 实时 AI 识别</h1>
+            <p>基于深度学习的中草药智能识别系统</p>
+        </div>
+
+        <div class="mode-selector">
+            <div class="mode-btn active" data-mode="realtime">
+                <i class="fas fa-camera"></i> 实时识别
+            </div>
+            <div class="mode-btn" data-mode="image">
+                <i class="fas fa-image"></i> 图片识别
+            </div>
+            <div class="mode-btn" data-mode="video">
+                <i class="fas fa-video"></i> 视频识别
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="media-area active" id="mediaArea">
+                <!-- 实时识别模式 -->
+                <div class="mode-content active" id="realtimeMode">
+                    <i class="fas fa-camera upload-icon"></i>
+                    <p class="upload-text">点击开启摄像头进行实时识别</p>
+                    <button class="btn" id="startRealtimeBtn">
+                        <i class="fas fa-video"></i> 开启摄像头
+                    </button>
+
+                    <div class="camera-container" id="realtimeCameraContainer">
+                        <video id="realtimePreview" autoplay playsinline></video>
+                        <div class="camera-controls">
+                            <button class="btn" id="stopRealtimeBtn">
+                                <i class="fas fa-stop"></i> 停止识别
+                            </button>
+                            <button class="btn btn-outline" id="switchRealtimeCameraBtn">
+                                <i class="fas fa-sync-alt"></i> 切换摄像头
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片识别模式 -->
+                <div class="mode-content" id="imageMode">
+                    <i class="fas fa-image upload-icon"></i>
+                    <p class="upload-text">选择图片或拍摄照片进行识别</p>
+                    <div class="image-mode-buttons">
+                        <button class="btn" id="takePhotoBtn">
+                            <i class="fas fa-camera"></i> 拍摄照片
+                        </button>
+                        <button class="btn" id="uploadImageBtn">
+                            <i class="fas fa-upload"></i> 上传图片
+                        </button>
+                    </div>
+
+                    <div class="camera-container" id="imageCameraContainer">
+                        <video id="imagePreview" autoplay playsinline></video>
+                        <div class="camera-controls">
+                            <button class="btn" id="captureBtn">
+                                <i class="fas fa-camera"></i> 拍摄识别
+                            </button>
+                            <button class="btn btn-outline" id="switchImageCameraBtn">
+                                <i class="fas fa-sync-alt"></i> 切换摄像头
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="preview-container" id="imagePreviewContainer">
+                        <img id="previewImage" alt="预览图片">
+                        <div class="camera-controls" style="margin-top: 15px;">
+                            <button class="btn" id="analyzeImageBtn">
+                                <i class="fas fa-search"></i> 开始识别
+                            </button>
+                            <button class="btn btn-outline" id="retakeBtn">
+                                <i class="fas fa-redo"></i> 重新拍摄
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 视频识别模式 -->
+                <div class="mode-content" id="videoMode">
+                    <div class="video-mode-wrapper">
+                        <i class="fas fa-video upload-icon"></i>
+                        <p class="upload-text">点击上传视频进行识别</p>
+
+                        <div class="video-mode-buttons">
+                            <button class="btn" id="uploadVideoBtn">
+                                <i class="fas fa-film"></i> 选择视频
+                            </button>
+                        </div>
+
+                        <div class="preview-container" id="videoPreviewContainer">
+                            <video id="previewVideo" controls></video>
+                            <div class="camera-controls" style="margin-top: 15px;">
+                                <button class="btn" id="analyzeVideoBtn">
+                                    <i class="fas fa-search"></i> 开始识别
+                                </button>
+                                <button class="btn btn-outline" id="cancelVideoBtn">
+                                    <i class="fas fa-redo"></i> 重新选择
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loading" id="loadingIndicator">
+                    <div class="loading-spinner"></div>
+                    <p>AI正在识别中草药，请稍候...</p>
+                </div>
+
+                <input type="file" id="fileInput" class="file-input" accept="image/*,video/*">
+            </div>
+
+            <div class="result-area">
+                <div class="result-card" id="resultCard">
+                    <div class="result-placeholder">
+                        <i class="fas fa-search"></i>
+                        <h3>识别结果将显示在这里</h3>
+                        <p>请上传或拍摄中草药图片进行识别</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div>
+                <i class="fas fa-info-circle"></i> 上传即同意保存图片用于模型优化
+            </div>
+<!--            <div>-->
+<!--                上次识别：<span class="history-link" id="lastRecognition">黄芪</span>-->
+<!--            </div>-->
+        </div>
+        <div class="back-bar">
+            <a href="{{ url_for('home') }}" class="back-btn">
+                <i class="fas fa-arrow-left"></i> 返回首页
+            </a>
+        </div>
+    </div>
+
+    <script src="../static/js/identify.js"></script>
+</body>
+</html>
